@@ -1,0 +1,21 @@
+dependencies {
+    // 1. 스프링 부트 핵심 도구들
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-mustache'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. 데이터베이스 
+    runtimeOnly 'com.h2database:h2'
+
+    // 3. 롬복 설정 (Getter, Builder 등)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 4. 테스트 관련 (기본 설정)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

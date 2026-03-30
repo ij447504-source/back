@@ -1,0 +1,13 @@
+<h2>방명록 목록</h2>
+<a href="/guestbook/write">글쓰기</a>
+<hr>
+{{#list}}
+    <div>
+        <p>작성자: {{author}} | 날짜: {{createdAt}}</p>
+        <p>내용: {{content}}</p>
+        <form action="/guestbook/{{id}}/delete" method="post">
+            <button type="submit">삭제하기</button>
+        </form>
+    </div>
+    <hr>
+{{/list}}
